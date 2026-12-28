@@ -2,33 +2,26 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Deploy with your AI agent](https://img.shields.io/badge/deploy%20with-your%20AI%20agent-6E40C9.svg)](https://moonvers.com/connect/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch)
 
-**AI built your app. Moonvers runs everything else.**
-Hosting, database, domains, analytics, rollbacks, team access — and more. All in one platform, all run by your AI agent.
+Use the Moonvers Skill to teach your AI coding assistant how to deploy an app, diagnose a failed build and update the same project. The connector gives it access to your account after sign-in.
 
-This repository is the **Moonvers Skill**: instructions that teach any AI coding agent how to work with Moonvers. With it, your agent can deploy a project, read why a deploy failed, set environment variables, connect a custom domain, roll back to an earlier version, invite teammates, read visitor stats, and download a project's source. Each project can have a managed PostgreSQL database (up to one per project, on every plan, Free included).
+## Install
 
-**Quick install:** add the connector `https://mcp.moonvers.com` to your AI tool ([setup per tool](https://moonvers.com/connect/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch)), or get the Skill file for your tool at [moonvers.com/skill/](https://moonvers.com/skill/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch). Details in [Install](#install).
+1. **[Choose your AI tool](https://moonvers.com/connect/)** and add the Moonvers connector (`https://mcp.moonvers.com`). Sign in in your browser. Never paste a password or API key into chat.
+
+   [Free plan](https://moonvers.com/pricing) · 1 project, 50 MB total storage including the database and versions, 10,000 visits a month. The app sleeps when idle and wakes on a visit. Use the included address. Custom domains and team access require a paid plan.
+
+2. **Publish a sample.** In the connected chat, ask “Build a picnic RSVP page for Saturday at 3 pm with a guest list. Publish it on Moonvers and send me the link.” Open the link and add a fictional guest.
+3. **Update the same app.** Ask “Move the picnic to 4 pm. Update the same project and keep the guest list.” Refresh the original link and check the time and your sample RSVP.
+
+[Explore the RSVP example](https://github.com/moonvers/moonvers-examples/tree/main/event-rsvp) · [Ask the community](https://github.com/moonvers/moonvers-skill/discussions/1)
+
+[Plugin commands and standalone downloads](#other-installation-options) · [Compatibility checks](#compatibility-checks)
 
 **Current revision:** `r189` (2026-12-26) · [What changed](CHANGELOG.md) · [All releases](https://github.com/moonvers/moonvers-skill/releases)
 
 ### → [moonvers.com](https://moonvers.com/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch)
 
-## Two ways your agent works with Moonvers
-
-1. **Moonvers MCP: recommended.** Add a connector with this address to Claude, ChatGPT, Cursor or another assistant that supports connectors:
-
-   ```text
-   https://mcp.moonvers.com
-   ```
-
-   You sign in to Moonvers in the browser and approve access. No API key is needed on this path, and nothing secret goes into the chat. Setup steps per tool: [Connect your AI](https://moonvers.com/connect/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch).
-2. **This Skill.** It gives the agent the full guide: how to prepare a project, what each result means and what to tell you. Use it alongside the connector, or on its own in tools without connectors.
-
 An API key is only for your own automation, such as CI or a script that calls the Moonvers API. Keep it in a secret manager or an environment variable. Never paste it into a chat.
-
-## Setup guide
-
-Choose your tool in [Connect your AI](https://moonvers.com/connect/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch). Codex and other agents that read `AGENTS.md` can use the Skill file from `dist/`.
 
 ## What the connector can do, and what it may touch
 
@@ -45,11 +38,24 @@ Choose your tool in [Connect your AI](https://moonvers.com/connect/?utm_source=g
 
 Your client sends the permissions it wants; you approve them in the browser, and you can review connected apps in your account. An assistant that asks for nothing gets only the first three rows, plus the build guide. Some tools are available only on accounts or projects where Moonvers has switched them on. Moonvers asks a new connection only for those three; the other permissions are given only to an assistant that asks for them by name, and you approve each one. Deleting old versions for good is done by you on the project's Versions screen in the Moonvers app, not by the assistant.
 
-## Install
+## Compatibility checks
 
-[Choose your AI tool](https://moonvers.com/connect/) for the current setup instructions. For a client that accepts a remote MCP server, enter `https://mcp.moonvers.com` and sign in through your browser.
+Checked 2026-12-28 against r189. A dash means **not tested**, including the client version where unknown. Installation alone does not verify a live deployment.
 
-For repository-based installs, use [the Moonvers Skill repository](https://github.com/moonvers/moonvers-skill). Keep the package identifiers supplied by the installer.
+| Client | Version | Clean install | Sign-in | Deploy | Open URL | Update |
+|---|---|---|---|---|---|---|
+| Claude Code | 2.1.251 | Passed (public marketplace, 1.189.0) | — | — | — | — |
+| Claude web | — | — | — | — | — | — |
+| ChatGPT | — | — | — | — | — | — |
+| Codex CLI | — | — | — | — | — | — |
+| Gemini CLI | — | — | — | — | — | — |
+| Kiro | — | — | — | — | — | — |
+| Cursor | — | — | — | — | — | — |
+| Cline | — | — | — | — | — | — |
+| VS Code / Copilot | — | — | — | — | — | — |
+| Devin Desktop | — | — | — | — | — | — |
+
+## Other installation options
 
 <details>
 <summary>Installation commands by tool</summary>
@@ -81,8 +87,6 @@ gemini extensions install https://github.com/moonvers/moonvers-skill
 
 **Claude and ChatGPT in the browser, VS Code and others:** add the connector `https://mcp.moonvers.com`, as in [Connect your AI](https://moonvers.com/connect/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch).
 
-Earlier package validation: on 2026-11-25 a local copy of this package passed `claude plugin validate` and installed with Claude Code 2.1.251 (the Skill and the connector were both listed; sign-in was not part of that test). The Codex, Gemini CLI, Kiro, Cursor and Cline steps follow each tool's published documentation read on that date and have not been run by us yet.
-
 </details>
 
 ### What the plugin connects to
@@ -91,16 +95,16 @@ Earlier package validation: on 2026-11-25 a local copy of this package passed `c
 - **Nothing else runs on install:** no hooks, no install scripts, no local server, no telemetry in the plugin. The Skill's two helper scripts run only when your agent runs them.
 - [Privacy](https://moonvers.com/privacy/) · [Terms](https://moonvers.com/terms/) · [Contact](https://moonvers.com/contact/)
 
-## Install the Skill
+<details>
+<summary>Standalone Skill files without the plugin</summary>
 
-The Skill alone, without the plugin:
 
 - **Easiest:** [moonvers.com/skill/](https://moonvers.com/skill/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch) has the right file for your tool.
 - **From this repo:** choose the [file for your assistant](dist/) or read the [complete guide](moonvers-guide.md).
 - **From a release:** each [release](https://github.com/moonvers/moonvers-skill/releases) carries the `.skill` bundle, the kit ZIP and the single-file guide.
 - **For agent builders:** the discovery index is at `https://app.moonvers.com/.well-known/agent-skills/index.json`.
 
-Example: *"Build me a booking app for my yoga studio, with a database for clients and classes, and launch it on Moonvers."* Your agent writes the app, Moonvers creates its PostgreSQL database on deploy, and you get a live HTTPS link. Then keep going in the same chat: *"Add a page for monthly passes."* *"Connect my domain."* *"Roll back to yesterday's version."*
+</details>
 
 The source folder and standalone guide now use the Moonvers name. If you installed the Skill manually, update your local folder and script paths together. Keep only one active copy. If you installed the plugin before r189, your existing installation keeps its original identifier. To switch, add the new marketplace, install the new package and verify the connection before retiring the previous one. Keep the [previous release](https://github.com/moonvers/moonvers-skill/releases/tag/r187) available for rollback.
 
@@ -132,7 +136,7 @@ Found a security issue? Please don't open a public issue. Report it as described
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep facts accurate against the live product. Moonvers publishes these files from its source copy of the Skill. Accepted changes appear here with the next release.
+[Open an issue](https://github.com/moonvers/moonvers-skill/issues/new/choose) for bugs or suggestions. We do not accept outside pull requests. See our [contribution policy](https://github.com/moonvers/.github/blob/main/CONTRIBUTING.md). Report sensitive matters through [private support](https://moonvers.com/contact/).
 
 ## License
 
