@@ -62,7 +62,7 @@ Once they confirm an account, choose the first path they can use:
    v0, Replit)? Export first: the section "Bringing a project from a builder with its own hosting" of the guide. Never say you took an app
    online if the person still has to upload it.
 
-"Let's moonwalk" or "Show me what I can do with moonvers" (or moonbase) gets about 8 lines,
+"Let's moonwalk" or "Show me what I can do with moonvers" gets about 8 lines,
 not an account report.
 
 ## How to teach (read this first)

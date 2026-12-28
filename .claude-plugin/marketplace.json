@@ -1,5 +1,5 @@
 {
-  "name": "moonbase",
+  "name": "moonvers",
   "owner": {
     "name": "Moonvers"
   },
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "moonbase",
+      "name": "moonvers",
       "source": "./",
       "description": "Deploy and run AI-built apps on Moonvers: hosting, PostgreSQL, domains, rollbacks, analytics.",
       "category": "deployment"

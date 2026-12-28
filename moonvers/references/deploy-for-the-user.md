@@ -60,7 +60,7 @@ through the connector itself: `upload_files` sends its files in batches (up to
 publishes them with the same checks as any deploy. Both tools belong to every
 connection that has `create_upload`. An AI tool keeps the list of tools it
 loaded when it connected, so a connection made before they were added does
-not show them until that list is loaded again; disconnecting the moonbase
+not show them until that list is loaded again; disconnecting the moonvers
 connector and connecting it again does that. Name a connector tool to the
 person only when it is in the list of tools you actually have. A file too large to write
 out in one call, such as an image, goes in parts: the same `path` and

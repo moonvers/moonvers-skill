@@ -9,7 +9,7 @@ Open Cline's MCP settings file (`cline_mcp_settings.json`, through MCP Servers >
 ```json
 {
   "mcpServers": {
-    "moonbase": {
+    "moonvers": {
       "type": "streamableHttp",
       "url": "https://mcp.moonvers.com"
     }

@@ -1,6 +1,6 @@
 # What the app needs from outside itself
 
-A project runs the app's own code, and moonbase provides its database: up to
+A project runs the app's own code, and moonvers provides its database: up to
 one managed PostgreSQL database per project, on every plan, Free included,
 created when the project's `moonbase.json` asks for one. It
 does not supply the other things that code

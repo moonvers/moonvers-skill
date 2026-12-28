@@ -106,7 +106,7 @@ check_project reports environment-variable names only. env_vars_referenced lists
   signed in to moonvers confirms it in the app before it is sent.
 - `set_member_role`: changes the role of someone who accepted; a change that
   raises access (to Can edit or Can manage) is confirmed in the app first.
-  Confirm is the person's own decision on moonbase; an agent that presses it
+  Confirm is the person's own decision on moonvers; an agent that presses it
   in the person's browser skips the check this step exists for.
 - `remove_member`: removes access, or cancels an invitation.
 - `export_database`: the database export page and its status.
@@ -147,7 +147,7 @@ Call these tools in order. This example is a static project: one HTML page and n
 ```
 
 ```json
-{"name":"deploy","arguments":{"project_id":"<project_id>","changes":[{"path":"index.html","content":"<!doctype html><html lang=\"en\"><head><title>Hello</title></head><body><h1>Hello from moonbase</h1></body></html>"}]}}
+{"name":"deploy","arguments":{"project_id":"<project_id>","changes":[{"path":"index.html","content":"<!doctype html><html lang=\"en\"><head><title>Hello</title></head><body><h1>Hello from moonvers</h1></body></html>"}]}}
 ```
 
 An app with a database keeps the default (no `database` argument), and its deploy sends the app's `package.json`, start file and `moonbase.json`: `index.html` alone does not replace the starter's `server.js`.
@@ -165,10 +165,10 @@ Where moonvers has turned importing on, the connector also lists `import_databas
 
 Where moonvers has turned local database access on for the account, the connector also lists `open_database_connect_page`, under Read projects. It returns `connect_page`, where the signed-in person shows a connection string for their own computer and copies it into `.env.local`; no result carries the connection string. A project that uses Prisma needs the page's line for its version instead (Prisma 7, or Prisma 6 or earlier), in `.env`: with any other line Prisma may not verify the server.
 
-Where moonbase has turned project files on for a project in the account, the connector also lists `files_info`, under Read projects, and `set_files` and `delete_file`, under Deploy and manage projects. `files_info` returns `how_to_store`: how that project's app stores a photo or a PDF with moonbase, with the address, headers, limits, errors and a code example. If moonbase has told the owner that project files are on and `set_files` isn't in the list, the person reconnects moonbase in the assistant's connector settings.
+Where moonvers has turned project files on for a project in the account, the connector also lists `files_info`, under Read projects, and `set_files` and `delete_file`, under Deploy and manage projects. `files_info` returns `how_to_store`: how that project's app stores a photo or a PDF with moonvers, with the address, headers, limits, errors and a code example. If moonvers has told the owner that project files are on and `set_files` isn't in the list, the person reconnects moonvers in the assistant's connector settings.
 
 If turning files on returns “Files need a project with a server. This project is static.”, tell the owner that reason. A project that hasn't launched yet can also be refused before moonvers knows its type.
 
-If turning Files on reports an older network, ask the owner to contact moonbase support with the project name. The project can still deploy.
+If turning Files on reports an older network, ask the owner to contact moonvers support with the project name. The project can still deploy.
 
 If a project is removed from the files rollout while it still has stored files, its owner can still list them with `files_info` and remove one with `delete_file`. In this case `files_available` is false and the result omits the upload guide.

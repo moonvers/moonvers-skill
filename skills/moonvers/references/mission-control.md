@@ -90,7 +90,7 @@ the connector: `set_env`, `delete_env` and the env API refuse them with
 database, `database_page` (the project's **Database** section). A
 `DATABASE_URL` the person saved themselves is theirs to replace or delete.
 While database setup is pending, `DATABASE_URL` writes can also return
-`platform_var_managed`: 'moonbase is setting up a database for this project and will manage "DATABASE_URL" for it, so it can't be changed right now. Try again after the database setup is complete.'
+`platform_var_managed`: 'moonvers is setting up a database for this project and will manage "DATABASE_URL" for it, so it can't be changed right now. Try again after the database setup is complete.'
 While database setup is pending, a deploy can include
 `managed_database_attach_pending` in its error message. Wait for setup to finish
 before retrying the deploy.
@@ -132,11 +132,12 @@ day**.
 Traffic is per project, not per custom domain. Visitors are counted, never
 capped, on every plan.
 
-## The "Made with moonbase" badge
+## The "Made with moonvers" badge
+<a id="the-made-with-moonbase-badge"></a>
 
-Projects can show a small "made with moonbase" badge. On the free plan it's
+Projects can show a small "made with moonvers" badge. On the free plan it's
 always shown. On paid plans the owner can turn it off in the project's
-**Badge** setting (**Show the moonbase badge**). Only the owner can change it,
+**Badge** setting (**Show the moonvers badge**). Only the owner can change it,
 and it applies right away.
 
 ## Password protection (only people with the password can open it)

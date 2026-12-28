@@ -34,7 +34,7 @@ a connector. Use that path only after the person confirms their account.
 Auth on **all six** — upload, status, upload outcome, and the env GET, PUT and DELETE — is the same:
 `Authorization: Bearer mb_live_…` (an API key from **API Keys**), same deploy
 scope, scoped to the projects that key owns. Always use `app.moonvers.com`.
-The old `app.moonbase.host` only redirects.
+`app.moonbase.cloud` answers the same API; the old `app.moonbase.host` only redirects.
 
 Passing the key with `-H "Authorization: Bearer $KEY"` puts it in the process's
 **argv**, which is visible in `ps`/`/proc` on a shared host and can land in
@@ -288,7 +288,7 @@ An internationalised (`xn--`) live host is checked with `node`'s URL parser; a r
 5. Add `.github/workflows/deploy.yml`:
 
 ```yaml
-name: Deploy to moonbase
+name: Deploy to moonvers
 on:
   push:
     branches: [main]
@@ -310,7 +310,7 @@ jobs:
           for t in bash jq zip unzip curl; do
             command -v "$t" >/dev/null || { echo "missing tool: $t" >&2; exit 1; }
           done
-      - name: Package for moonbase
+      - name: Package for moonvers
         # The one packaging tool, committed at scripts/package-mission.sh:
         # a fresh, source-only, fail-closed archive. Capture its output with
         # `|| exit 1` — `echo "$(...)" >> $GITHUB_ENV` would MASK a non-zero
@@ -321,7 +321,7 @@ jobs:
           mission="$(bash scripts/package-mission.sh)" || exit 1
           test -n "$mission" && test -f "$mission" || { echo "packager produced no archive" >&2; exit 1; }
           echo "MISSION_ZIP=$mission" >> "$GITHUB_ENV"
-      - name: Deploy to moonbase
+      - name: Deploy to moonvers
         # Keep the stream in a private, short-lived file (owner-only, deleted on
         # exit); print only sanitised, structured fields. Never `tee` the raw
         # stream into the job log or upload the log as an artifact. This calls

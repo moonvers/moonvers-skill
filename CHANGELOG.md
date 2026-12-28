@@ -3,6 +3,14 @@
 All notable changes to the moonvers skill are documented here. Versions track
 the live moonvers skill's revision (rNN).
 
+## r189 — 2026-12-26
+
+Updated the guide to match the current product, including plan names, the project badge and deployment examples. The GitHub package now uses the Moonvers marketplace and plugin identifiers. See the [installation notes](README.md#install) before switching an existing installation.
+
+## r188 — 2026-12-26
+
+Updated the terms link, API examples and connector addresses.
+
 ## Repository layout
 
 The source and plugin folders, standalone guide and Cursor rule now use the Moonvers name. Existing release downloads are unchanged.

@@ -38,7 +38,7 @@ Verify the email before taking the app online.
    choose the guide for that tool. If it asks for an address, use
    **https://mcp.moonvers.com**. Sign in and review what the connector
    can do. Once it is connected, ask "Take my app online with moonvers."
-   - A desktop coding app: add moonbase **inside that app** (its own MCP or
+   - A desktop coding app: add moonvers **inside that app** (its own MCP or
      connector settings, or its add button on https://moonvers.com/connect/),
      not on the vendor's web dashboard. In moonvers's test on 25 November 2026,
      one such app added on the dashboard showed Connected with 0 tools in the

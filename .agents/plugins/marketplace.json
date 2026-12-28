@@ -1,11 +1,11 @@
 {
-  "name": "moonbase",
+  "name": "moonvers",
   "interface": {
     "displayName": "Moonvers MCP"
   },
   "plugins": [
     {
-      "name": "moonbase",
+      "name": "moonvers",
       "source": {
         "source": "url",
         "url": "https://github.com/moonvers/moonvers-skill.git",

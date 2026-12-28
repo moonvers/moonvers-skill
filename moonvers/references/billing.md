@@ -12,7 +12,7 @@ Account usage shows your current entitlements and any scheduled plan change.
 
 ## When the person asks to change their plan
 
-Plan selection and payment take place in the signed-in moonbase website. The connector does not purchase or change a subscription.
+Plan selection and payment take place in the signed-in moonvers website. The connector does not purchase or change a subscription.
 
 `upgrade_link` returns a plan-selection link for a person who has asked about changing their plan, with the plan, its price, billing interval and what it includes. Cancelling is **End your plan** in **Account → Danger Zone**, and the payment method is updated on **Billing**.
 
@@ -57,7 +57,7 @@ How usage counts:
 
 Refunds are available within a set number of days of a charge (the pricing
 docs say how many); contact support to ask. Full policy:
-https://moonvers.com/terms/
+https://moonvers.com/terms/#s8
 
 If a payment fails, moonvers notifies the user: check the payment method in
 **Billing**.

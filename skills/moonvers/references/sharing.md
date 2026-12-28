@@ -62,7 +62,7 @@ window, with the same rules (owner or admin, paid plan):
   access** there, within 30 minutes; after that the link has expired and the
   tool is called again for a new one. Say the change is done only after
   `list_members` shows it.
-- Confirm is the person's own decision on moonbase; an agent that presses it
+- Confirm is the person's own decision on moonvers; an agent that presses it
   in the person's browser skips the check this step exists for.
 - Accepting is always done by the invited person, from the email, signed in
   with that address. No tool accepts for them.

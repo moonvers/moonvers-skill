@@ -9,7 +9,7 @@ This repository is the **Moonvers Skill**: instructions that teach any AI coding
 
 **Quick install:** add the connector `https://mcp.moonvers.com` to your AI tool ([setup per tool](https://moonvers.com/connect/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch)), or get the Skill file for your tool at [moonvers.com/skill/](https://moonvers.com/skill/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch). Details in [Install](#install).
 
-**Current revision:** `r187` (2026-12-25) · [What changed](CHANGELOG.md) · [All releases](https://github.com/moonvers/moonvers-skill/releases)
+**Current revision:** `r189` (2026-12-26) · [What changed](CHANGELOG.md) · [All releases](https://github.com/moonvers/moonvers-skill/releases)
 
 ### → [moonvers.com](https://moonvers.com/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch)
 
@@ -58,10 +58,10 @@ For repository-based installs, use [the Moonvers Skill repository](https://githu
 
 ```text
 /plugin marketplace add moonvers/moonvers-skill
-/plugin install moonbase@moonbase
+/plugin install moonvers@moonvers
 ```
 
-**Codex CLI**: run this, then open `/plugins` and select Moonvers MCP. The package ID is `moonbase`.
+**Codex CLI**: run this, then open `/plugins` and select Moonvers MCP. The package ID is `moonvers`.
 
 ```bash
 codex plugin marketplace add moonvers/moonvers-skill
@@ -102,7 +102,7 @@ The Skill alone, without the plugin:
 
 Example: *"Build me a booking app for my yoga studio, with a database for clients and classes, and launch it on Moonvers."* Your agent writes the app, Moonvers creates its PostgreSQL database on deploy, and you get a live HTTPS link. Then keep going in the same chat: *"Add a page for monthly passes."* *"Connect my domain."* *"Roll back to yesterday's version."*
 
-The source folder and standalone guide now use the Moonvers name. If you installed the Skill manually, update your local folder and script paths together. Keep only one active copy. Existing plugin installations retain their package identifier.
+The source folder and standalone guide now use the Moonvers name. If you installed the Skill manually, update your local folder and script paths together. Keep only one active copy. If you installed the plugin before r189, your existing installation keeps its original identifier. To switch, add the new marketplace, install the new package and verify the connection before retiring the previous one. Keep the [previous release](https://github.com/moonvers/moonvers-skill/releases/tag/r187) available for rollback.
 
 ## Staying up to date
 

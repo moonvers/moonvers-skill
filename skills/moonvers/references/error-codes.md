@@ -248,7 +248,7 @@ While deploys are paused, do not start duplicate deploys or change database sett
 
 | Code | Meaning |
 |---|---|
-| `source_download_invalid` | The source download link could not be prepared, or it is invalid, already used or expired. Call download_source again for a new link. If it keeps happening, reconnect MoonBase. |
+| `source_download_invalid` | The source download link could not be prepared, or it is invalid, already used or expired. Call download_source again for a new link. If it keeps happening, reconnect moonvers. |
 | `source_download_unavailable` | The source download could not be completed. Call download_source for a new credential. |
 
-source_download_invalid: The source download link could not be prepared, or it is invalid, already used or expired. Call download_source again for a new link. If it keeps happening, reconnect MoonBase. source_download_unavailable: the download could not be completed. Call download_source with the same project and version and delivery: download for a new credential; do not replay the earlier one automatically.
+source_download_invalid: The source download link could not be prepared, or it is invalid, already used or expired. Call download_source again for a new link. If it keeps happening, reconnect moonvers. source_download_unavailable: the download could not be completed. Call download_source with the same project and version and delivery: download for a new credential; do not replay the earlier one automatically.

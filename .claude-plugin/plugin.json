@@ -1,6 +1,6 @@
 {
-  "name": "moonbase",
-  "version": "1.187.0",
+  "name": "moonvers",
+  "version": "1.189.0",
   "description": "Deploy and run AI-built apps on Moonvers: hosting, PostgreSQL, domains, rollbacks, analytics.",
   "displayName": "Moonvers MCP",
   "author": {
@@ -21,13 +21,8 @@
     "analytics",
     "mcp"
   ],
-  "icon": "./assets/logo-400.png",
-  "documentationUrl": "https://moonvers.com/connect/",
-  "supportUrl": "https://moonvers.com/contact/",
-  "privacyPolicyUrl": "https://moonvers.com/privacy/",
-  "termsOfServiceUrl": "https://moonvers.com/terms/",
   "mcpServers": {
-    "moonbase": {
+    "moonvers": {
       "type": "http",
       "url": "https://mcp.moonvers.com"
     }
