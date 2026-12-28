@@ -81,7 +81,7 @@ gemini extensions install https://github.com/moonvers/moonvers-skill
 
 **Claude and ChatGPT in the browser, VS Code and others:** add the connector `https://mcp.moonvers.com`, as in [Connect your AI](https://moonvers.com/connect/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch).
 
-What was tested: on 2026-11-25 a local copy of this package passed `claude plugin validate` and installed with Claude Code 2.1.251 (the Skill and the connector were both listed; sign-in was not part of that test). The Codex, Gemini CLI, Kiro, Cursor and Cline steps follow each tool's published documentation read on that date and have not been run by us yet.
+Earlier package validation: on 2026-11-25 a local copy of this package passed `claude plugin validate` and installed with Claude Code 2.1.251 (the Skill and the connector were both listed; sign-in was not part of that test). The Codex, Gemini CLI, Kiro, Cursor and Cline steps follow each tool's published documentation read on that date and have not been run by us yet.
 
 </details>
 
@@ -96,15 +96,17 @@ What was tested: on 2026-11-25 a local copy of this package passed `claude plugi
 The Skill alone, without the plugin:
 
 - **Easiest:** [moonvers.com/skill/](https://moonvers.com/skill/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch) has the right file for your tool.
-- **From this repo:** choose the [file for your assistant](dist/) or read the [complete guide](moonbase-guide.md).
+- **From this repo:** choose the [file for your assistant](dist/) or read the [complete guide](moonvers-guide.md).
 - **From a release:** each [release](https://github.com/moonvers/moonvers-skill/releases) carries the `.skill` bundle, the kit ZIP and the single-file guide.
 - **For agent builders:** the discovery index is at `https://app.moonvers.com/.well-known/agent-skills/index.json`.
 
 Example: *"Build me a booking app for my yoga studio, with a database for clients and classes, and launch it on Moonvers."* Your agent writes the app, Moonvers creates its PostgreSQL database on deploy, and you get a live HTTPS link. Then keep going in the same chat: *"Add a page for monthly passes."* *"Connect my domain."* *"Roll back to yesterday's version."*
 
+The source folder and standalone guide now use the Moonvers name. If you installed the Skill manually, update your local folder and script paths together. Keep only one active copy. Existing plugin installations retain their package identifier.
+
 ## Staying up to date
 
-The Skill is versioned with the product (`rNN`). The revision you have is in [`VERSION`](VERSION) and in the "Skill version" section of the [Skill](moonbase/SKILL.md). The current published revision is always at:
+The Skill is versioned with the product (`rNN`). The revision you have is in [`VERSION`](VERSION) and in the "Skill version" section of the [Skill](moonvers/SKILL.md). The current published revision is always at:
 
 ```text
 https://app.moonvers.com/skill/version.json
@@ -114,8 +116,8 @@ If its `revision` is higher than yours, download the new files from [moonvers.co
 
 ## Repository guide
 
-- [Skill instructions](moonbase/SKILL.md) and [reference guides](moonbase/references/) cover setup, deployment and recovery.
-- [Plugin distribution](skills/moonbase/) and [assistant files](dist/) are generated from the same source.
+- [Skill instructions](moonvers/SKILL.md) and [reference guides](moonvers/references/) cover setup, deployment and recovery.
+- [Plugin distribution](skills/moonvers/) and [assistant files](dist/) are generated from the same source.
 - [Build script](build.mjs) and [adapter settings](adapters.json) produce the release kit.
 
 ## Safe by default

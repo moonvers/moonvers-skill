@@ -1,12 +1,12 @@
 {
-  "$comment": "Which moonvers Skill file goes with which tool. build.mjs writes each file from the moonbase/ folder; the moonvers.com/skill page renders this table.",
+  "$comment": "Which moonvers Skill file goes with which tool. build.mjs writes each file from the moonvers/ folder; the moonvers.com/skill page renders this table.",
   "adapters": [
     {
       "id": "skill",
       "tools": "Claude, Claude Code (Anthropic skills)",
-      "kitPath": "moonbase/",
+      "kitPath": "moonvers/",
       "download": "/api/skill/moonbase",
-      "use": "Claude Code: put the moonbase/ folder in .claude/skills/. Claude apps: upload {skillFile} as a custom skill."
+      "use": "Claude Code: put the moonvers/ folder in .claude/skills/. Claude apps: upload {skillFile} as a custom skill."
     },
     {
       "id": "agents",
@@ -18,16 +18,16 @@
     {
       "id": "cursor",
       "tools": "Cursor",
-      "kitPath": ".cursor/rules/moonbase.mdc",
+      "kitPath": ".cursor/rules/moonvers.mdc",
       "download": "/skill/files/moonbase.mdc",
-      "use": "Save as .cursor/rules/moonbase.mdc in your project. The full guide (about 355 KB), loaded only when the conversation is about hosting or moonvers."
+      "use": "Save as .cursor/rules/moonvers.mdc in your project. The full guide (about 355 KB), loaded only when the conversation is about hosting or moonvers."
     },
     {
       "id": "claude-md",
       "tools": "Claude Code (project memory)",
       "kitPath": "CLAUDE.md",
       "download": "/skill/files/CLAUDE-snippet.md",
-      "use": "Paste into your project's CLAUDE.md (about 8 KB). It points Claude Code to the full guide, read on demand; download {guideFile} and save it in the project as moonbase-guide.md to read it offline."
+      "use": "Paste into your project's CLAUDE.md (about 8 KB). It points Claude Code to the full guide, read on demand; download {guideFile} and save it in the project as moonvers-guide.md to read it offline."
     },
     {
       "id": "copilot",
@@ -53,9 +53,9 @@
     {
       "id": "guide",
       "tools": "Any other AI chat",
-      "kitPath": "moonbase-guide.md",
+      "kitPath": "moonvers-guide.md",
       "download": "/api/skill",
-      "use": "Attach moonbase-guide.md (or the standalone download, {guideFile}), or paste it as your first message."
+      "use": "Attach moonvers-guide.md (or the standalone download, {guideFile}), or paste it as your first message."
     }
   ]
 }

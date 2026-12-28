@@ -80,7 +80,7 @@ its managed PostgreSQL database at once; a project created later gets one the
 same way. When the app keeps
 data, declare the managed PostgreSQL database in the project's `moonbase.json`
 and deploy; moonvers creates it and sets `DATABASE_URL` (how, in
-`references/building-for-moonbase.md`, *Data and storage*). The person signs
+`references/building-for-moonvers.md`, *Data and storage*). The person signs
 up nowhere and types no connection string. Say it plainly:
 
 > Your app saves sign-ups to a database. moonvers gives your project its own
@@ -179,7 +179,7 @@ host is better served than one whose deploy "worked".
   API key, password or connection string, the person types it on that screen
   through `env_page` rather than in chat. The mechanics, the reserved
   names and the `NEXT_PUBLIC_` warning are in
-  `references/building-for-moonbase.md`.
+  `references/building-for-moonvers.md`.
 - Ship a `.env.example` with placeholders so the next person — or the next
   agent — can see what the app reads.
 

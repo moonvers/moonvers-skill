@@ -22,7 +22,7 @@ missing lockfile, a hardcoded `localhost`, a fixed port, a missing
 environment variable, the wrong Node version. moonvers's **Compatibility
 Engine** looks at the project, fixes the safe things automatically, asks
 before bigger changes, and writes down everything it did (the **Deployment
-Recipe**). Details: `building-for-moonbase.md`.
+Recipe**). Details: `building-for-moonvers.md`.
 
 ## What it runs
 
@@ -67,7 +67,7 @@ AI-generated app. Also developers and platforms who want to deploy from code
 
 - The app needs a backend language moonvers doesn't run (Ruby, Go, Rust, PHP,
   Java). Python web apps (Flask/Django/FastAPI) do deploy — see
-  `building-for-moonbase.md` for the v1 scope and limits.
+  `building-for-moonvers.md` for the v1 scope and limits.
 - It needs a managed database, background workers or heavy backend
   infrastructure from the host.
 - It must be a native mobile app in an app store.

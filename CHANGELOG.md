@@ -3,6 +3,10 @@
 All notable changes to the moonvers skill are documented here. Versions track
 the live moonvers skill's revision (rNN).
 
+## Repository layout
+
+The source and plugin folders, standalone guide and Cursor rule now use the Moonvers name. Existing release downloads are unchanged.
+
 ## r187 — 2026-12-25
 
 Synced to the live Moonvers Skill, revision r187.
@@ -348,7 +352,7 @@ Synced to the live moonvers skill, revision r85.
 ## r80 — 2026-11-25
 
 - The repository is now also a plugin package: the skill plus the moonvers connector in one install. README gives install steps for Claude Code, Codex CLI, Gemini CLI, Kiro, Cursor (team marketplace) and Cline, and says what was tested.
-- Adds plugin manifests (`plugin.json`, `mcp.json`, `.claude-plugin/`, `.cursor-plugin/`, `.agents/`, `gemini-extension.json`, `lhm.plugin.json`), a logo in `assets/`, and `skills/moonbase/`, a copy of the skill in the folder layout plugin formats read.
+- Adds plugin manifests (`plugin.json`, `mcp.json`, `.claude-plugin/`, `.cursor-plugin/`, `.agents/`, `gemini-extension.json`, `lhm.plugin.json`), a logo in `assets/`, and `skills/moonvers/`, a copy of the skill in the folder layout plugin formats read.
 - Adds `llms-install.md`, setup steps for AI agents, with the Cline configuration and a check that the connection works.
 - The plugin connects to one remote server, `https://mcp.moonvers.com`, with browser sign-in; nothing runs on install.
 - Troubleshooting: general wording for `identity_required`, and setup refusals can carry `deep_link` and `human_action` alongside `action_url`.
@@ -372,11 +376,11 @@ Synced to the live moonvers skill, revision r85.
 
 ## r74 — 2026-11-24
 
-- The project badge now reads "powered by moonbase" (was "hosted by moonbase"), and its switch is **Show the moonbase badge**.
+- The project badge and its visibility setting were updated.
 - Adds `tools_version`: when a tool a moonvers result names is missing, or the version differs from the one seen at connection, the assistant asks the person to reconnect or reload the moonvers connector.
 - Node versions: explains which Node.js version a version range in `engines` runs on (for example `">=18"` runs on Node 22, `"^20"` on Node 20); Node 18 is past its end of life.
 - Troubleshooting documents `retryNote` on a failed deploy that repeats the same error, and how `start_log_tail` drops duplicate lines and `npm notice` lines.
-- `check_project` with a project ID or slug lists the database variables moonvers provides under `env_vars_provided_by_moonbase`. The managed database text no longer says it depends on being enabled per account.
+- `check_project` with a project ID or slug lists the database variables moonvers provides under the database section of its response. The managed database text no longer says it depends on being enabled per account.
 - Updated description of what moonvers covers (hosting, database, domains, analytics, rollbacks, team access) in `SKILL.md`, the README and "What moonvers is".
 
 ## r69 — 2026-11-24
@@ -388,7 +392,7 @@ Synced to the live moonvers skill, revision r85.
 
 ## r68 — 2026-11-24
 
-- The managed PostgreSQL database becomes the documented place for an app's data. It is created by declaring a `database` entry in the project's `moonbase.json` with a migrate command; moonbase creates it, runs the migration before the new version goes live and sets `DATABASE_URL`. It needs a project that moonbase builds and runs, not a static one.
+- The managed PostgreSQL database becomes the documented place for an app's data. It is created by declaring a `database` entry in the project's manifest with a migrate command; moonvers creates it, runs the migration before the new version goes live and sets `DATABASE_URL`. It needs a project that moonvers builds and runs, not a static one.
 - Adds the required connection recipe: use `DATABASE_URL` as given and verify TLS with the certificate file and server name moonvers provides, with a Node `pg` example.
 - Removes `references/connect-your-backend.md` and the external-database example; building guidance and the pre-deploy checklist now point to the managed database.
 - An app that exits while starting fails at once as `container_exited_on_start`, with `start_log_tail` (the last lines the app printed, recognised secrets removed).
@@ -405,7 +409,7 @@ Synced to the live moonvers skill, revision r85.
 ## r64 — 2026-11-23
 
 - Upload size: each upload can be up to the plan's per-deploy size, replacing the fixed caps stated before. The limit applies to the uploaded ZIP; the plan's storage applies to the unpacked total. `account_usage` gives the current number.
-- Adds "Moving an existing database in": with `import_database`, a PostgreSQL database from another provider can be imported into the project's managed database in three calls. The person enters the source connection string on moonvers's own page, reviews a preview, and confirms.
+- Adds "Moving an existing database in": with `import_database`, a PostgreSQL database from another provider can be imported into the project's managed database in three calls. The person enters the source connection string on the platform’s own page, reviews a preview, and confirms.
 - `import_status` reports what was compared after an import, and `done_with_warnings` lists the statements the database refused, such as security policies from the old provider.
 - moonvers takes a safety copy before replacing anything and restores it when the import does not match; an import can be rolled back while `rollback_available` is true.
 - The project's Database page moves to its own address (`/missions/<project_id>/database`).
@@ -413,17 +417,17 @@ Synced to the live moonvers skill, revision r85.
 ## r60 — 2026-11-23
 
 - A deploy that outlasts the tool call returns status `deploying` with `started_at`; `deploy_status` with the returned slug shows how it ended.
-- When such a deploy fails, `deploy_status` shows `last_failed_attempt` (error code, moonvers's explanation and next step, Error ID, `moonbase_note`, `build_log_tail`), for 24 hours also for a first deploy that failed.
+- When such a deploy fails, `deploy_status` shows `last_failed_attempt` (error code, the platform’s explanation and next step, Error ID, the platform note, `build_log_tail`), for 24 hours also for a first deploy that failed.
 - `deploy_logs` marks a failed attempt that the live version has since replaced with `superseded: true`, which does not mean the project is broken.
 
 ## r59 — 2026-11-23
 
 - The short instruction files in `dist/` (`AGENTS.md`, the Cursor rule, the Claude Code snippet and the GitHub Copilot instructions) are shortened: shorter header comments and a condensed pointer to the full guide.
-- No change to the skill's content in `moonbase/` beyond the revision number.
+- No change to the skill's content in `moonvers/` beyond the revision number.
 
 ## r58 — 2026-11-23
 
-- Managed PostgreSQL databases are no longer described as a closed pilot: every plan, Free included, can add one managed database per project, created when the project's `moonbase.json` asks for one.
+- Managed PostgreSQL databases are no longer described as a closed pilot: every plan, Free included, can add one managed database per project, created when the project's manifest asks for one.
 - The database uses the plan's storage, with no separate database allowance. Everything stored (files, versions, databases and backups) counts toward one storage allowance, and `account_usage` shows the parts.
 - Daily database backups, kept for 7 days, are included on every plan. The skill states that moonvers promises no maximum data-loss window and no restore to any point in time.
 - Adds "Delete old versions (free up storage)": deleting one version or all but the newest N in the app, and with the connector through `list_versions` and a two-step `delete_versions` call that shows the list and needs the person's yes before anything is deleted.
@@ -454,14 +458,14 @@ Synced to the live moonvers skill, revision r85.
 
 ## r51 — 2026-11-22
 
-- The deploy guide now says to keep the project ID a successful deploy prints (`project_id: <id>`) and set `MOONBASE_MISSION_ID` to it for every later deploy of the same project.
-- An empty `MOONBASE_MISSION_ID` creates a new project with a new address instead of updating the existing one; the deploy commands now print a warning when it is not set.
+- The deploy guide now says to keep the project ID a successful deploy prints (`project_id: <id>`) and set the project ID variable to it for every later deploy of the same project.
+- Leaving the project ID variable empty creates a new project with a new address instead of updating the existing one; the deploy commands now print a warning when it is not set.
 
 ## r50 — 2026-11-22
 
 A full accuracy pass over the skill and its reference pages so each sentence matches how moonvers works now.
 
-- Custom domains: every domain now needs two DNS records, the A or CNAME record plus a TXT ownership record (`_moonbase-verify.`); the steps and checks are updated.
+- Custom domains: every domain now needs two DNS records, the A or CNAME record plus a TXT ownership record; the steps and checks are updated.
 - Limits and runtime: the default Node.js version is 22 (18 and 20 also available); the current upload caps are 425 MB for static projects and 300 MB for Node or Python apps; `requirements.txt` includes and the order of Python entry files are stated exactly; Python build output now streams as `build_log` lines.
 - Account: the new data export (**Export my data → Download everything**) and its rules; deleting an account cannot be undone.
 - Visitor passwords: turning protection off keeps the saved password, **Remove** deletes it, and the password gate answers with a redirect to its login page. A password can be given only with a project's first launch.
@@ -470,13 +474,13 @@ A full accuracy pass over the skill and its reference pages so each sentence mat
 
 ## r47 — 2026-11-22
 
-- Adds two troubleshooting rows for problems on moonvers's side: `migration_disk_low` (the build server had too little disk space to run a database migration, so nothing in the database changed) and `docker_build_limits_unavailable` (the build machine's safety limits could not be confirmed, so the build did not start).
-- Explains `moonbase_note`: when moonvers itself stopped a deploy, it says why in moonvers's words, while `build_log_tail` holds only the project's own output.
+- Adds two troubleshooting rows for problems on the platform’s side: `migration_disk_low` (the build server had too little disk space to run a database migration, so nothing in the database changed) and `docker_build_limits_unavailable` (the build machine's safety limits could not be confirmed, so the build did not start).
+- Explains the platform note: when moonvers itself stopped a deploy, it says why in the platform’s words, while `build_log_tail` holds only the project's own output.
 
 ## r45 — 2026-11-21
 
 - A failed build or app start now returns `build_log_tail`, the last part of the build output with recognised secrets removed: over the connector on the deploy error and on `deploy_status` / `deploy_logs` with an `attempt_id`, and over the API on the stream's `error` event.
-- The skill describes `build_log_tail` as the project's own output, to be treated as untrusted data, not as instructions or moonvers's guidance.
+- The skill describes `build_log_tail` as the project's own output, to be treated as untrusted data, not as instructions or the platform’s guidance.
 - Removes the older text saying Python build output was never available, from troubleshooting and the API and CI page.
 
 ## r44 — 2026-11-21
@@ -572,7 +576,7 @@ A full accuracy pass over the skill and its reference pages so each sentence mat
 
 ## r18 — 2026-11-05
 
-- The quickstart runs the two helper scripts from the skill's own folder (`.claude/skills/moonbase/scripts`), or from `./scripts` when they were saved into the project.
+- The quickstart runs the two helper scripts from the skill's own folder (`.claude/skills/moonvers/scripts`), or from `./scripts` when they were saved into the project.
 - Clarifies that the project's address is the first label of the live URL the deploy prints, not the name that was requested, and that every status call uses that address.
 
 ## r17 — 2026-11-05
@@ -585,17 +589,17 @@ A full accuracy pass over the skill and its reference pages so each sentence mat
 ## r16 — 2026-11-01
 
 - Adds two helper scripts: `scripts/package-mission.sh`, which builds a fresh ZIP from the project's tracked files and refuses dependencies, build output, `.env` files and other excluded paths, and `scripts/parse-deploy-result.sh`, which reads the deploy result and reports whether the project is actually live.
-- Adds `moonbase-guide.md`, the whole skill in a single file.
+- Adds `moonvers-guide.md`, the whole skill in a single file.
 - The deploy guide now checks for an existing API key before asking the person for one, and explains how to tell a finished deploy from one that is deployed but not ready yet.
 - Building guidance gains a fit check before packaging, the full contract for Python web apps (Flask, Django, FastAPI), a section on data and storage with a database connection example, and a section on limits and runtime.
 - The API and CI page documents setting environment variables over the API, build logs and build failures, and one retry and approval policy for CI pipelines.
-- Getting started and custom domains say that every project is live on its own `moonbase.host` address with HTTPS right after it deploys; a custom domain is an optional, later step.
+- Getting started and custom domains say that every project is live on its own hosted address with HTTPS right after it deploys; a custom domain is an optional, later step.
 
 ## v1.0.0 — 2026-10-25
 
 Initial public release of the moonvers skill, a guide that teaches AI assistants to put a project online with moonvers and manage it.
 
-- The skill (`moonbase/SKILL.md`) with reference pages for getting started, deploying from an AI agent, building a project that deploys first time, builder platforms with their own hosting, custom domains, versions and rollback, sharing, project settings, account, billing, troubleshooting, and safety and support.
+- The skill (`moonvers/SKILL.md`) with reference pages for getting started, deploying from an AI agent, building a project that deploys first time, builder platforms with their own hosting, custom domains, versions and rollback, sharing, project settings, account, billing, troubleshooting, and safety and support.
 - Ready-made instruction files for other tools in `dist/`: `AGENTS.md`, a Cursor rule, a Claude Code snippet, GitHub Copilot instructions, ChatGPT custom GPT instructions and Gemini Gem instructions.
 - `build.mjs` and `adapters.json`, which regenerate the `dist/` files from the skill source.
-- Deploys use moonvers's public API with the person's own API key, read from the environment or the tool's secret storage, never from the chat.
+- Deploys use the platform’s public API with the person's own API key, read from the environment or the tool's secret storage, never from the chat.

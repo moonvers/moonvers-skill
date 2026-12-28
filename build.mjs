@@ -1,7 +1,7 @@
-// Builds every format of the moonvers Skill from ONE source, the moonbase/
+// Builds every format of the moonvers Skill from ONE source, the moonvers/
 // folder next to this file
 // (SKILL.md + references/), so no copy can drift from another:
-//   - moonbase-guide.md: SKILL.md then every reference, in one file, for any
+//   - moonvers-guide.md: SKILL.md then every reference, in one file, for any
 //     chat that takes a single file;
 //   - the adapters in adapters.json (AGENTS.md, Cursor rule, CLAUDE.md
 //     snippet, Copilot instructions, ChatGPT and Gemini packs). Each is the
@@ -10,13 +10,13 @@
 //     short instructions, with the guide as their knowledge file.
 // Vendor-specific wording lives only here, in each adapter's header.
 // `node build.mjs` prints the guide; `node build.mjs kit <dir>` writes every
-// format into <dir>/moonbase-skill-kit/.
+// format into <dir>/moonvers-skill-kit/.
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const SKILL_DIR = path.join(HERE, "moonbase");
+const SKILL_DIR = path.join(HERE, "moonvers");
 
 /** The ChatGPT GPT builder's Instructions field holds at most 8,000 characters. */
 export const GPT_INSTRUCTIONS_MAX = 8000;
@@ -168,7 +168,7 @@ export const FULL_GUIDE_URL = "https://app.moonvers.com/api/skill";
 const FULL_GUIDE_POINTER = `## Full guide
 
 Every tool ("Connector tools"), step, button, error code and rule:
-\`moonbase-guide.md\` if this project
+\`moonvers-guide.md\` if this project
 has it, else ${FULL_GUIDE_URL} (plain text). Read the section you need; don't
 answer from memory.
 `;
@@ -230,26 +230,26 @@ export function buildKit(dir = SKILL_DIR) {
   // fetch when they need a detail -- never the whole guide. The Cursor rule is agent-requested (alwaysApply:
   // false), loaded only when relevant, so it carries the whole guide.
   const kit = {
-    "moonbase-guide.md": guide,
+    "moonvers-guide.md": guide,
     "AGENTS.md":
       AGENT_HEADER("Moonvers instructions for AI coding agents (AGENTS.md): put in the project root, or add to yours") +
       core +
       "\n" +
       FULL_GUIDE_POINTER,
-    ".cursor/rules/moonbase.mdc":
+    ".cursor/rules/moonvers.mdc":
       `---\ndescription: ${description.replace(/\n/g, " ")}\nglobs:\nalwaysApply: false\n---\n\n` +
-      AGENT_HEADER("Moonvers Cursor rule: save as .cursor/rules/moonbase.mdc (the full guide, loaded when relevant)") +
+      AGENT_HEADER("Moonvers Cursor rule: save as .cursor/rules/moonvers.mdc (the full guide, loaded when relevant)") +
       withoutOldHeadingAnchors(body),
     "CLAUDE.md": `## Moonvers\n\n` + `This project is hosted on moonvers (moonvers.com). When the user asks to\n` + `deploy, host, publish or share it, or asks anything about moonvers, follow\n` + `these instructions (or the Moonvers Skill, if it's installed).\n\n` + withWordTablePointer(core) + "\n" + FULL_GUIDE_POINTER,
     ".github/copilot-instructions.md":
       AGENT_HEADER("Moonvers GitHub Copilot instructions: save as .github/copilot-instructions.md, or add to yours") + core + "\n" + FULL_GUIDE_POINTER,
     "chatgpt/instructions.txt": core + "\n" + CHAT_KNOWLEDGE("The file in this GPT's Knowledge"),
-    "chatgpt/moonbase-guide.md": guide,
+    "chatgpt/moonvers-guide.md": guide,
     // A Gem gets the account-first opening, how to teach and the rules.
     // The complete path for each tool is in its knowledge file.
     "gemini/gem-instructions.md":
       coreSections(core, ["", "How to teach (read this first)", "Rules you never break"]) + "\n" + CHAT_KNOWLEDGE("The knowledge file added to this Gem"),
-    "gemini/moonbase-guide.md": guide,
+    "gemini/moonvers-guide.md": guide,
   };
   const { adapters } = JSON.parse(readFileSync(path.join(HERE, "adapters.json"), "utf8"));
   const v = skillVersion(dir);
@@ -272,9 +272,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [cmd, out] = process.argv.slice(2);
   const kit = buildKit();
   if (cmd === "kit") {
-    // The kit tree for zipping: out/moonbase-skill-kit/<kit path>, plus the skill folder.
+    // The kit tree for zipping: out/moonvers-skill-kit/<kit path>, plus the skill folder.
     for (const [rel, text] of Object.entries(kit)) {
-      const file = path.join(out, "moonbase-skill-kit", rel);
+      const file = path.join(out, "moonvers-skill-kit", rel);
       mkdirSync(path.dirname(file), { recursive: true });
       writeFileSync(file, text);
     }
@@ -287,11 +287,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // The downloadable guide lives OUTSIDE public/ so it is never served as a
     // raw static file; only moonbase's versioned, counted download serves it.
     mkdirSync(path.join(HERE, "dist"), { recursive: true });
-    writeFileSync(path.join(HERE, "dist", "moonbase-guide.md"), kit["moonbase-guide.md"]);
+    writeFileSync(path.join(HERE, "dist", "moonvers-guide.md"), kit["moonvers-guide.md"]);
     // version.json stays under public/: it is metadata, not a download.
     write("public/skill/version.json", JSON.stringify(skillVersion(), null, 2) + "\n");
     for (const [kitPath, publicPath] of Object.entries(servedFiles())) write(publicPath, kit[kitPath]);
   } else {
-    process.stdout.write(kit["moonbase-guide.md"]);
+    process.stdout.write(kit["moonvers-guide.md"]);
   }
 }

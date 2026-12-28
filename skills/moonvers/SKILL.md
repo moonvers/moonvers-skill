@@ -1,5 +1,5 @@
 ---
-name: moonbase
+name: moonvers
 description: >-
   Your patient, expert guide to moonvers (moonvers.com), the platform that
   runs everything an app built with AI needs, from hosting and database to
@@ -120,7 +120,7 @@ Once they confirm an account, choose the first path they can use:
 
 3. **Only chat, no connector or shell.** Guide them one step at a time
    through the browser upload in `references/getting-started.md`. ZIP prep:
-   `references/building-for-moonbase.md`. Still in a builder (Lovable, Bolt,
+   `references/building-for-moonvers.md`. Still in a builder (Lovable, Bolt,
    v0, Replit)? Export first: `references/builder-platforms.md`. Never say you took an app
    online if the person still has to upload it.
 
@@ -136,7 +136,7 @@ Run this from the project folder after confirming the account is ready.
 ```bash
 # In the PROJECT folder. No skill folder? Save both scripts from the guide
 # into ./scripts and use S=scripts.
-S=.claude/skills/moonbase/scripts
+S=.claude/skills/moonvers/scripts
 mission="$(bash "$S/package-mission.sh")" || exit 1
 log="$(mktemp)"; trap 'rm -f "$log" "$mission"' EXIT
 set +x
@@ -198,9 +198,9 @@ sentence.
 
 | The user wants to… | Read |
 |---|---|
-| Know what moonvers is, what it costs, if it fits | `references/what-is-moonbase.md` |
+| Know what moonvers is, what it costs, if it fits | `references/what-is-moonvers.md` |
 | Sign up and put their first project online | `references/getting-started.md` |
-| Check a project is a fit, or prepare it to deploy first time (static vs dynamic, frameworks, poor-fit signals, what moonvers fixes) | `references/building-for-moonbase.md` |
+| Check a project is a fit, or prepare it to deploy first time (static vs dynamic, frameworks, poor-fit signals, what moonvers fixes) | `references/building-for-moonvers.md` |
 | Settle what the app needs from outside itself before the first deploy: a database and its tables, baked-in `localhost` addresses, sign-in redirect URIs, keys, mail, uploads, scheduled work, and checking the live link | `references/what-your-app-needs.md` |
 | Use an API key from CI or a terminal, update a project, check status | `references/deploy-for-the-user.md`, `references/packaging.md` |
 | See every connector tool and the permission it needs | `references/connector-tools.md` |
@@ -236,7 +236,7 @@ A user-saved `DATABASE_URL` wins when a project first declares a managed databas
   messages state the exact limit when one is hit.
 - **Python web apps (Flask / Django / FastAPI) deploy** if they expose a
   standard WSGI/ASGI app object (e.g. `app = Flask(__name__)`, `app = FastAPI()`, a Django
-  `wsgi.py`) and list deps in `requirements.txt`; v1 limits: `building-for-moonbase.md`.
+  `wsgi.py`) and list deps in `requirements.txt`; v1 limits: `building-for-moonvers.md`.
 - **Not available today, say so plainly:** other backend languages (Ruby, Go, PHP…),
   wildcard domains or permanent disk, or listing all
   projects through the API with an API key. The connector can list your projects.
@@ -336,7 +336,7 @@ wait for them to confirm. Then check that the project is a static app or uses
 a supported web framework (Next.js, Vite, React, Vue, Astro, SvelteKit,
 Node/Express, Flask, Django or FastAPI). If their app needs WebSockets, heavy
 compute, a persistent local disk or an unsupported backend, explain the limit
-before they try to put it online. See `references/building-for-moonbase.md`.
+before they try to put it online. See `references/building-for-moonvers.md`.
 
 Then use the connector if their tool supports it (`create_upload` for a
 project with images or over about 100 KB, or `upload_files` then

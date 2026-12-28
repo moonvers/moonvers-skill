@@ -653,7 +653,7 @@ deploys to that project work again. (An API-key deploy already auto-accepts
 the ordinary Compatibility Engine fixes — empty-value env var, start script,
 port rewrite, Node version, lockfile regeneration — *before* it goes live;
 `consent_required` is only the rare case that still needs a person. See
-*What moonvers fixes for you* in `building-for-moonbase.md`.)
+*What moonvers fixes for you* in `building-for-moonvers.md`.)
 
 ### When is it actually done? (don't stop at `done`)
 

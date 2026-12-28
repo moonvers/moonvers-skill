@@ -79,7 +79,7 @@ it is not an Error ID. Neither result proves which version is serving now;
    **Node** has a production `start` script in `package.json`; **Python**
    exposes a top-level app object and lists every dependency in
    `requirements.txt`; every environment variable it needs is set. (See
-   `building-for-moonbase.md`.)
+   `building-for-moonvers.md`.)
 5. Deploy a new version. Still stuck? Send the Error ID to support.
 
 Common console lines: "npm install failed" (a dependency problem), "npm run
@@ -104,7 +104,7 @@ for which codes exist and which are retryable; the fix per code is in `reference
 | `npm run build` error | A real build error in the code. Reproduce with `npm run build` locally and fix it. |
 | "Unsupported engine" / "EBADENGINE" | The project pins a Node version moonvers's image doesn't provide. Widen `engines.node` in `package.json` to a current LTS. |
 | `Missing script: "start"` | No production `start` script. Add one to `package.json` (e.g. `node server.js`). |
-| `pip` / "Could not find a version" / "No matching distribution" | Python dependency: a package with no Linux wheel, a bad pin, or a `-r`/`-c` reference that isn't at the project root. See the Python contract in `building-for-moonbase.md`. |
+| `pip` / "Could not find a version" / "No matching distribution" | Python dependency: a package with no Linux wheel, a bad pin, or a `-r`/`-c` reference that isn't at the project root. See the Python contract in `building-for-moonvers.md`. |
 | "ResolutionImpossible" / "conflicting dependencies" | Two Python pins demand incompatible versions. Align the pins in `requirements.txt`. |
 | "Could not open requirements file" | A `-r`/`-c` file referenced from `requirements.txt` wasn't included. Ship it, or drop the line. |
 | "ModuleNotFoundError" at start | A dependency the app imports is missing from `requirements.txt` (or `package.json`). Add it and redeploy. |

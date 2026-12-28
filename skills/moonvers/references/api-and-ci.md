@@ -118,7 +118,7 @@ What you get while the stream is open:
     (a `-r`/`-c` file didn't ship), `pip_hash_mismatch`, `pip_wheel_incompatible`
     (no Linux wheel), `python_module_not_found` (not in requirements.txt),
     `python_native_compilation_unsupported` (needs a compiler). See the Python
-    contract in `building-for-moonbase.md`.
+    contract in `building-for-moonvers.md`.
   - Node deps — `missing_dependency`, `npm_install_failed` (ERESOLVE / peer
     conflict), `npm_start_script_missing`, `node_version_unsupported`,
     `native_compilation_unsupported`. Fix locally (`npm install && npm run build`)
@@ -350,7 +350,7 @@ jobs:
           curl_rc=0
           meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN -X POST https://app.moonvers.com/api/projects/upload/stream \
             --header @- \
-            -H "User-Agent: github-actions-moonbase/1.0" \
+            -H "User-Agent: github-actions-moonvers/1.0" \
             -F "file=@$MISSION_ZIP" \
             --form-string "redeployProjectId=${MOONVERS_PROJECT_ID:-${MOONBASE_MISSION_ID:-}}" \
             -o "$log" -w '%{http_code} %{content_type}')" || curl_rc=$?

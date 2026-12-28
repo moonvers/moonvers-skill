@@ -22,11 +22,11 @@ source file — that's still on you (moonvers also blocks `hardcoded_secret_dete
 server-side). A printed `unzip -l` listing is **not** a gate.
 
 If your tool has the skill installed, run the shipped file directly
-(`.claude/skills/moonbase/scripts/package-mission.sh`). Otherwise save this
+(`.claude/skills/moonvers/scripts/package-mission.sh`). Otherwise save this
 exact script as `scripts/package-mission.sh` in the project (commit it, so CI
 runs the identical tool — see `api-and-ci.md`). The commands below use
 `S` for the folder that holds the two scripts: run them from the project
-folder and set `S=.claude/skills/moonbase/scripts` (skill installed) or
+folder and set `S=.claude/skills/moonvers/scripts` (skill installed) or
 `S=scripts` (saved into the project).
 
 ```bash
@@ -355,5 +355,5 @@ hold — it only stops treating build-output *names* as forbidden. One build-dir
 exception stays blocked even with the flag: `.next/cache` is a build cache, not
 a shippable artifact, so it's always excluded — ship `.next` without it.
 
-Check the rules in `building-for-moonbase.md` first: root layout, `PORT`, start
+Check the rules in `building-for-moonvers.md` first: root layout, `PORT`, start
 command (Node), or the app object (Python).
