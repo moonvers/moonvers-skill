@@ -7,7 +7,7 @@
     "name": "Moonvers"
   },
   "homepage": "https://moonvers.com/connect/",
-  "repository": "https://github.com/Moonbasecloud/moonbase-skill",
+  "repository": "https://github.com/moonvers/moonvers-skill",
   "license": "MIT",
   "logo": "assets/logo-400.png",
   "keywords": [

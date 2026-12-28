@@ -8,7 +8,7 @@
       "name": "moonbase",
       "source": {
         "source": "url",
-        "url": "https://github.com/Moonbasecloud/moonbase-skill.git",
+        "url": "https://github.com/moonvers/moonvers-skill.git",
         "ref": "main"
       },
       "policy": {

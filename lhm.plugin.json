@@ -1,5 +1,5 @@
 {
-  "identifier": "moonbasecloud-moonbase-skill",
+  "identifier": "moonbasecloud-moonvers-skill",
   "name": "Moonvers MCP",
   "version": "1.0.0",
   "description": "Deploy and run AI-built apps on Moonvers: hosting, PostgreSQL, domains, rollbacks, analytics.",
@@ -7,7 +7,7 @@
   "authorUrl": "https://moonvers.com",
   "category": "developer",
   "cloudEndpoint": "https://mcp.moonvers.com",
-  "homepage": "https://github.com/Moonbasecloud/moonbase-skill",
+  "homepage": "https://github.com/moonvers/moonvers-skill",
   "tags": [
     "deploy",
     "hosting",
