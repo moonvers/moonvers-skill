@@ -10,3 +10,5 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test test/distribution.test.mjs
+      - name: Build and check release assets without publishing
+        run: python3 package-release.py "$RUNNER_TEMP/moonvers-release"

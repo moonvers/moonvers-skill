@@ -139,6 +139,7 @@ If its `revision` is higher than yours, download the new files from [moonvers.co
 - [Skill instructions](moonvers/SKILL.md) and [reference guides](moonvers/references/) cover setup, deployment and recovery.
 - [Plugin distribution](skills/moonvers/) and [assistant files](dist/) are generated from the same source.
 - [Build script](build.mjs) and [adapter settings](adapters.json) produce the release kit.
+- **Release maintainers:** from a clean checkout with Git, Python 3.9+ and Node 20+, run `python3 package-release.py ../release-candidate` with a new directory. This builds the guide, Skill and kit from tracked sources, checks the plugin copies and verifies each archive locally. It never publishes.
 
 ## Safe by default
 
