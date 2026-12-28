@@ -55,7 +55,11 @@ Checked 2026-12-28 against r189. A dash means **not tested**, including the clie
 | Cursor | — | — | — | — | — | — |
 | Cline | — | — | — | — | — | — |
 | VS Code / Copilot | — | — | — | — | — | — |
-| Devin Desktop | — | — | — | — | — | — |
+| Windsurf | — | — | — | — | — | — |
+| Gemini Gem | — | — | — | — | — | — |
+| ChatGPT custom GPT | — | — | — | — | — | — |
+| LobeHub | — | — | — | — | — | — |
+| Claude desktop | — | — | — | — | — | — |
 
 The LobeHub listing tracks the connector server version separately from the Skill package.
 
@@ -104,7 +108,14 @@ gemini extensions install https://github.com/moonvers/moonvers-skill
 <summary>Standalone Skill files without the plugin</summary>
 
 
-- **Easiest:** [moonvers.com/skill/](https://moonvers.com/skill/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch) has the right file for your tool.
+Merge instructions into existing files to preserve your project settings. Instruction files alone do not grant account access.
+
+- **Windsurf or Codex:** use [AGENTS.md](dist/AGENTS.md) in the project root.
+- **GitHub Copilot:** use [copilot-instructions.md](dist/copilot-instructions.md) under `.github/`.
+- **ChatGPT custom GPT or Gemini Gem:** use the [GPT instructions](dist/chatgpt-instructions.txt) or [Gem instructions](dist/gemini-gem-instructions.md) with the [guide](moonvers-guide.md) as knowledge.
+- **Claude desktop:** use the [release bundle](https://github.com/moonvers/moonvers-skill/releases/latest) if your client supports custom Skills.
+- **LobeHub:** [listing metadata](lhm.plugin.json) only. No tested installation procedure.
+- **Download page:** [moonvers.com/skill/](https://moonvers.com/skill/?utm_source=github&utm_medium=moonvers-skill&utm_campaign=gh-launch) has the right file for your tool.
 - **From this repo:** choose the [file for your assistant](dist/) or read the [complete guide](moonvers-guide.md).
 - **From a release:** each [release](https://github.com/moonvers/moonvers-skill/releases) carries the `.skill` bundle, the kit ZIP and the single-file guide.
 - **For agent builders:** the discovery index is at `https://app.moonvers.com/.well-known/agent-skills/index.json`.
