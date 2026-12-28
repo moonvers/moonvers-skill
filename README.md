@@ -6,6 +6,8 @@ Use the Moonvers Skill to teach your AI coding assistant how to deploy an app, d
 
 ## Install
 
+Use a chat that supports remote MCP connectors and can build your app. You need a Moonvers account to publish. For tested installation paths, see [compatibility checks](#compatibility-checks).
+
 1. **[Choose your AI tool](https://moonvers.com/connect/)** and add the Moonvers connector (`https://mcp.moonvers.com`). Sign in in your browser. Never paste a password or API key into chat.
 
    [Free plan](https://moonvers.com/pricing) · 1 project, 50 MB total storage including the database and versions, 10,000 visits a month. The app sleeps when idle and wakes on a visit. Use the included address. Custom domains and team access require a paid plan.
@@ -47,13 +49,15 @@ Checked 2026-12-28 against r189. A dash means **not tested**, including the clie
 | Claude Code | 2.1.251 | Passed (public marketplace, 1.189.0) | — | — | — | — |
 | Claude web | — | — | — | — | — | — |
 | ChatGPT | — | — | — | — | — | — |
-| Codex CLI | — | — | — | — | — | — |
+| Codex CLI | 0.180.0-alpha.5.1 | Passed (public marketplace, 1.189.0) | — | — | — | — |
 | Gemini CLI | — | — | — | — | — | — |
 | Kiro | — | — | — | — | — | — |
 | Cursor | — | — | — | — | — | — |
 | Cline | — | — | — | — | — | — |
 | VS Code / Copilot | — | — | — | — | — | — |
 | Devin Desktop | — | — | — | — | — | — |
+
+The LobeHub listing tracks the connector server version separately from the Skill package.
 
 ## Other installation options
 
@@ -67,10 +71,11 @@ Checked 2026-12-28 against r189. A dash means **not tested**, including the clie
 /plugin install moonvers@moonvers
 ```
 
-**Codex CLI**: run this, then open `/plugins` and select Moonvers MCP. The package ID is `moonvers`.
+**Codex CLI** (tested version above):
 
 ```bash
 codex plugin marketplace add moonvers/moonvers-skill
+codex plugin add moonvers@moonvers
 ```
 
 **Gemini CLI:**
