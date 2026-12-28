@@ -12,7 +12,7 @@ a connector. Use that path only after the person confirms their account.
 
 ## The sources of truth (send developers here)
 
-- **OpenAPI 3.1 spec:** https://app.moonbase.cloud/api/v1/openapi.json. Every
+- **OpenAPI 3.1 spec:** https://app.moonvers.com/api/v1/openapi.json. Every
   endpoint, form field, stream event, response field and error code. Import
   it into Postman or Insomnia, or generate a client.
 - **API Reference (human-readable):** https://docs.moonvers.com/docs/api-reference/
@@ -24,16 +24,16 @@ a connector. Use that path only after the person confirms their account.
 
 | | |
 |---|---|
-| `POST https://app.moonbase.cloud/api/projects/upload/stream` | Upload a ZIP (multipart), stream the deploy |
-| `GET https://app.moonbase.cloud/api/v1/sites/{address}/status` | Read a project's state |
-| `GET https://app.moonbase.cloud/api/v1/uploads/{attemptId}` | Read one upload's own outcome, by the attempt ID its stream started with |
-| `GET https://app.moonbase.cloud/api/v1/sites/{address}/env` | List the env-var key names set on a project |
-| `PUT https://app.moonbase.cloud/api/v1/sites/{address}/env` | Set one or more env vars (see "Setting environment variables") |
-| `DELETE https://app.moonbase.cloud/api/v1/sites/{address}/env` | Delete one saved env var: JSON body `{"key": "NAME"}`, returns `{"deleted": true}` (`false` if that name wasn't saved); takes effect on the next deploy |
+| `POST https://app.moonvers.com/api/projects/upload/stream` | Upload a ZIP (multipart), stream the deploy |
+| `GET https://app.moonvers.com/api/v1/sites/{address}/status` | Read a project's state |
+| `GET https://app.moonvers.com/api/v1/uploads/{attemptId}` | Read one upload's own outcome, by the attempt ID its stream started with |
+| `GET https://app.moonvers.com/api/v1/sites/{address}/env` | List the env-var key names set on a project |
+| `PUT https://app.moonvers.com/api/v1/sites/{address}/env` | Set one or more env vars (see "Setting environment variables") |
+| `DELETE https://app.moonvers.com/api/v1/sites/{address}/env` | Delete one saved env var: JSON body `{"key": "NAME"}`, returns `{"deleted": true}` (`false` if that name wasn't saved); takes effect on the next deploy |
 
 Auth on **all six** — upload, status, upload outcome, and the env GET, PUT and DELETE — is the same:
 `Authorization: Bearer mb_live_…` (an API key from **API Keys**), same deploy
-scope, scoped to the projects that key owns. Always use `app.moonbase.cloud`.
+scope, scoped to the projects that key owns. Always use `app.moonvers.com`.
 The old `app.moonbase.host` only redirects.
 
 Passing the key with `-H "Authorization: Bearer $KEY"` puts it in the process's
@@ -348,7 +348,7 @@ jobs:
           # Capture curl's own exit (don't rely on set -e): a transfer that fails
           # after a complete-looking `done` must be UNKNOWN, not a success.
           curl_rc=0
-          meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN -X POST https://app.moonbase.cloud/api/projects/upload/stream \
+          meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN -X POST https://app.moonvers.com/api/projects/upload/stream \
             --header @- \
             -H "User-Agent: github-actions-moonbase/1.0" \
             -F "file=@$MISSION_ZIP" \
@@ -387,7 +387,7 @@ set +x
 if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONVERS_API_KEY" != "$MOONBASE_API_KEY" ]; then
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl https://app.moonbase.cloud/api/v1/sites/<slug>/env \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl https://app.moonvers.com/api/v1/sites/<slug>/env \
   --header @- \
   -H "User-Agent: my-agent/1.0"
 ```
@@ -415,7 +415,7 @@ if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONV
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
 jq -n '{env: {DATABASE_URL: env.DATABASE_URL, STRIPE_SECRET: env.STRIPE_SECRET}}' \
-  | curl -sS -X PUT https://app.moonbase.cloud/api/v1/sites/<slug>/env \
+  | curl -sS -X PUT https://app.moonvers.com/api/v1/sites/<slug>/env \
       --header @<(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}") \
       -H "User-Agent: my-agent/1.0" \
       -H "Content-Type: application/json" \

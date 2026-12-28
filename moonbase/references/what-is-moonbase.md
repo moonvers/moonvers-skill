@@ -43,7 +43,7 @@ Recipe**). Details: `building-for-moonbase.md`.
 ## Plans
 
 - There is a **free plan** and **paid plans**. Today the plans are called
-  moonbase free, moonbase plus, moonbase pro and moonbase max.
+  moonvers free, moonvers plus, moonvers pro and moonvers max.
 - Plans differ in: how many projects you can have, total storage, and
   features.
 - **Paid plans only:** custom domains and sharing a project with teammates.

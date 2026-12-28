@@ -1,4 +1,4 @@
-// Builds every format of the moonbase Skill from ONE source, the moonbase/
+// Builds every format of the moonvers Skill from ONE source, the moonbase/
 // folder next to this file
 // (SKILL.md + references/), so no copy can drift from another:
 //   - moonbase-guide.md: SKILL.md then every reference, in one file, for any
@@ -30,10 +30,10 @@ const VERSION_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", 
 
 /**
  * The skill's version and date, parsed from SKILL.md's "## Skill version" line
- * (`**moonbase skill — revision r16, 2026-11-01.**`). This is the ONE source of
+ * (`**moonvers skill — revision r16, 2026-11-01.**`). This is the ONE source of
  * truth: the download filenames and the /skill page label all derive from it,
  * so bumping the revision in SKILL.md updates them with no second place to edit.
- * The build writes the parsed result to version.json, which the moonbase.cloud
+ * The build writes the parsed result to version.json, which the moonvers.com
  * /skill page and downloads read.
  */
 export function skillVersion(dir = SKILL_DIR) {
@@ -64,7 +64,7 @@ export function expandUse(use, v) {
 }
 
 const GUIDE_HEADER = `<!--
-  The Moonvers Skill, single-file version. Generated from the moonbase Skill
+  The Moonvers Skill, single-file version. Generated from the moonvers Skill
   folder; all formats: https://moonvers.com/skill/
 -->
 `;
@@ -219,7 +219,7 @@ const AGENT_HEADER = (line) => `<!-- ${line} · all formats: https://moonvers.co
 
 `;
 
-/** Every file in the moonbase Skill kit, by its path inside the kit. */
+/** Every file in the moonvers Skill kit, by its path inside the kit. */
 export function buildKit(dir = SKILL_DIR) {
   const guide = buildGuide(dir);
   const body = guideBody(dir);

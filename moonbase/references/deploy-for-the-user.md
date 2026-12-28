@@ -224,7 +224,7 @@ set +x
 if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONVERS_API_KEY" != "$MOONBASE_API_KEY" ]; then
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonbase.cloud/api/v1/sites/<address>/status" \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonvers.com/api/v1/sites/<address>/status" \
   --header @- \
   -H "User-Agent: my-agent/1.0" | jq -re .id || { echo "No project at that address (check the name/key)." >&2; exit 1; }
 ```
@@ -477,7 +477,7 @@ Run the deploy, capturing the body, HTTP status and Content-Type, then hand
 them to the shipped parser:
 
 ```bash
-API="https://app.moonbase.cloud"
+API="https://app.moonvers.com"
 # Record the current version for reference; a later status check shows whichever version is live.
 set +x
 if [ -n "${MOONVERS_PROJECT_ID:-}" ] && [ -n "${MOONBASE_MISSION_ID:-}" ] && [ "$MOONVERS_PROJECT_ID" != "$MOONBASE_MISSION_ID" ]; then
@@ -713,7 +713,7 @@ set +x
 if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONVERS_API_KEY" != "$MOONBASE_API_KEY" ]; then
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonbase.cloud/api/v1/sites/<address>/status" \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonvers.com/api/v1/sites/<address>/status" \
   --header @- \
   -H "User-Agent: my-agent/1.0"
 ```
@@ -733,7 +733,7 @@ This upload's own outcome, by the attempt ID its stream started with (the
 
 ```bash
 set +x
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonbase.cloud/api/v1/uploads/<attemptId>" \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonvers.com/api/v1/uploads/<attemptId>" \
   --header @- \
   -H "User-Agent: my-agent/1.0"
 ```

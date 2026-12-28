@@ -57,7 +57,7 @@ How usage counts:
 
 Refunds are available within a set number of days of a charge (the pricing
 docs say how many); contact support to ask. Full policy:
-https://moonbase.cloud/terms
+https://moonvers.com/terms/
 
 If a payment fails, moonvers notifies the user: check the payment method in
 **Billing**.

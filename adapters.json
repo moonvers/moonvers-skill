@@ -1,5 +1,5 @@
 {
-  "$comment": "Which moonbase Skill file goes with which tool. build.mjs writes each file from the moonbase/ folder; the moonbase.cloud/skill page renders this table.",
+  "$comment": "Which moonvers Skill file goes with which tool. build.mjs writes each file from the moonbase/ folder; the moonvers.com/skill page renders this table.",
   "adapters": [
     {
       "id": "skill",

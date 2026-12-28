@@ -148,7 +148,7 @@ if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONV
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
 rc=0
-meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN https://app.moonbase.cloud/api/projects/upload/stream \
+meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN https://app.moonvers.com/api/projects/upload/stream \
   --header @- -H "User-Agent: my-agent/1.0" \
   --form-string "redeployProjectId=${MOONVERS_PROJECT_ID:-${MOONBASE_MISSION_ID:-}}" -F "file=@$mission" -o "$log" -w '%{http_code} %{content_type}')" || rc=$?
 bash "$S/parse-deploy-result.sh" "$log" "${meta%% *}" "${meta#* }" "$rc" || exit $?  # non-zero = not ready; 3 = poll; 4 = fix page files

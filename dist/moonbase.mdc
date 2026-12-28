@@ -133,7 +133,7 @@ if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONV
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
 rc=0
-meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN https://app.moonbase.cloud/api/projects/upload/stream \
+meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN https://app.moonvers.com/api/projects/upload/stream \
   --header @- -H "User-Agent: my-agent/1.0" \
   --form-string "redeployProjectId=${MOONVERS_PROJECT_ID:-${MOONBASE_MISSION_ID:-}}" -F "file=@$mission" -o "$log" -w '%{http_code} %{content_type}')" || rc=$?
 bash "$S/parse-deploy-result.sh" "$log" "${meta%% *}" "${meta#* }" "$rc" || exit $?  # non-zero = not ready; 3 = poll; 4 = fix page files
@@ -584,7 +584,7 @@ set +x
 if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONVERS_API_KEY" != "$MOONBASE_API_KEY" ]; then
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonbase.cloud/api/v1/sites/<address>/status" \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonvers.com/api/v1/sites/<address>/status" \
   --header @- \
   -H "User-Agent: my-agent/1.0" | jq -re .id || { echo "No project at that address (check the name/key)." >&2; exit 1; }
 ```
@@ -837,7 +837,7 @@ Run the deploy, capturing the body, HTTP status and Content-Type, then hand
 them to the shipped parser:
 
 ```bash
-API="https://app.moonbase.cloud"
+API="https://app.moonvers.com"
 # Record the current version for reference; a later status check shows whichever version is live.
 set +x
 if [ -n "${MOONVERS_PROJECT_ID:-}" ] && [ -n "${MOONBASE_MISSION_ID:-}" ] && [ "$MOONVERS_PROJECT_ID" != "$MOONBASE_MISSION_ID" ]; then
@@ -1073,7 +1073,7 @@ set +x
 if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONVERS_API_KEY" != "$MOONBASE_API_KEY" ]; then
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonbase.cloud/api/v1/sites/<address>/status" \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonvers.com/api/v1/sites/<address>/status" \
   --header @- \
   -H "User-Agent: my-agent/1.0"
 ```
@@ -1093,7 +1093,7 @@ This upload's own outcome, by the attempt ID its stream started with (the
 
 ```bash
 set +x
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonbase.cloud/api/v1/uploads/<attemptId>" \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sS "https://app.moonvers.com/api/v1/uploads/<attemptId>" \
   --header @- \
   -H "User-Agent: my-agent/1.0"
 ```
@@ -1137,7 +1137,7 @@ a connector. Use that path only after the person confirms their account.
 
 ### The sources of truth (send developers here)
 
-- **OpenAPI 3.1 spec:** https://app.moonbase.cloud/api/v1/openapi.json. Every
+- **OpenAPI 3.1 spec:** https://app.moonvers.com/api/v1/openapi.json. Every
   endpoint, form field, stream event, response field and error code. Import
   it into Postman or Insomnia, or generate a client.
 - **API Reference (human-readable):** https://docs.moonvers.com/docs/api-reference/
@@ -1149,16 +1149,16 @@ a connector. Use that path only after the person confirms their account.
 
 | | |
 |---|---|
-| `POST https://app.moonbase.cloud/api/projects/upload/stream` | Upload a ZIP (multipart), stream the deploy |
-| `GET https://app.moonbase.cloud/api/v1/sites/{address}/status` | Read a project's state |
-| `GET https://app.moonbase.cloud/api/v1/uploads/{attemptId}` | Read one upload's own outcome, by the attempt ID its stream started with |
-| `GET https://app.moonbase.cloud/api/v1/sites/{address}/env` | List the env-var key names set on a project |
-| `PUT https://app.moonbase.cloud/api/v1/sites/{address}/env` | Set one or more env vars (see "Setting environment variables") |
-| `DELETE https://app.moonbase.cloud/api/v1/sites/{address}/env` | Delete one saved env var: JSON body `{"key": "NAME"}`, returns `{"deleted": true}` (`false` if that name wasn't saved); takes effect on the next deploy |
+| `POST https://app.moonvers.com/api/projects/upload/stream` | Upload a ZIP (multipart), stream the deploy |
+| `GET https://app.moonvers.com/api/v1/sites/{address}/status` | Read a project's state |
+| `GET https://app.moonvers.com/api/v1/uploads/{attemptId}` | Read one upload's own outcome, by the attempt ID its stream started with |
+| `GET https://app.moonvers.com/api/v1/sites/{address}/env` | List the env-var key names set on a project |
+| `PUT https://app.moonvers.com/api/v1/sites/{address}/env` | Set one or more env vars (see "Setting environment variables") |
+| `DELETE https://app.moonvers.com/api/v1/sites/{address}/env` | Delete one saved env var: JSON body `{"key": "NAME"}`, returns `{"deleted": true}` (`false` if that name wasn't saved); takes effect on the next deploy |
 
 Auth on **all six** — upload, status, upload outcome, and the env GET, PUT and DELETE — is the same:
 `Authorization: Bearer mb_live_…` (an API key from **API Keys**), same deploy
-scope, scoped to the projects that key owns. Always use `app.moonbase.cloud`.
+scope, scoped to the projects that key owns. Always use `app.moonvers.com`.
 The old `app.moonbase.host` only redirects.
 
 Passing the key with `-H "Authorization: Bearer $KEY"` puts it in the process's
@@ -1473,7 +1473,7 @@ jobs:
           # Capture curl's own exit (don't rely on set -e): a transfer that fails
           # after a complete-looking `done` must be UNKNOWN, not a success.
           curl_rc=0
-          meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN -X POST https://app.moonbase.cloud/api/projects/upload/stream \
+          meta="$(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl -sSN -X POST https://app.moonvers.com/api/projects/upload/stream \
             --header @- \
             -H "User-Agent: github-actions-moonbase/1.0" \
             -F "file=@$MISSION_ZIP" \
@@ -1511,7 +1511,7 @@ set +x
 if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONVERS_API_KEY" != "$MOONBASE_API_KEY" ]; then
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
-printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl https://app.moonbase.cloud/api/v1/sites/<slug>/env \
+printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}" | curl https://app.moonvers.com/api/v1/sites/<slug>/env \
   --header @- \
   -H "User-Agent: my-agent/1.0"
 ```
@@ -1539,7 +1539,7 @@ if [ -n "${MOONVERS_API_KEY:-}" ] && [ -n "${MOONBASE_API_KEY:-}" ] && [ "$MOONV
   printf '%s\n' 'Both MOONVERS_API_KEY and MOONBASE_API_KEY are set and differ. Using MOONVERS_API_KEY.' >&2
 fi
 jq -n '{env: {DATABASE_URL: env.DATABASE_URL, STRIPE_SECRET: env.STRIPE_SECRET}}' \
-  | curl -sS -X PUT https://app.moonbase.cloud/api/v1/sites/<slug>/env \
+  | curl -sS -X PUT https://app.moonvers.com/api/v1/sites/<slug>/env \
       --header @<(printf 'Authorization: Bearer %s\n' "${MOONVERS_API_KEY:-${MOONBASE_API_KEY:-}}") \
       -H "User-Agent: my-agent/1.0" \
       -H "Content-Type: application/json" \
@@ -2252,7 +2252,7 @@ Recipe**). Details: the section "Building for moonvers: a project that deploys f
 ### Plans
 
 - There is a **free plan** and **paid plans**. Today the plans are called
-  moonbase free, moonbase plus, moonbase pro and moonbase max.
+  moonvers free, moonvers plus, moonvers pro and moonvers max.
 - Plans differ in: how many projects you can have, total storage, and
   features.
 - **Paid plans only:** custom domains and sharing a project with teammates.
@@ -4047,7 +4047,7 @@ How usage counts:
 
 Refunds are available within a set number of days of a charge (the pricing
 docs say how many); contact support to ask. Full policy:
-https://moonbase.cloud/terms
+https://moonvers.com/terms/
 
 If a payment fails, moonvers notifies the user: check the payment method in
 **Billing**.
